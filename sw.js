@@ -1,6 +1,6 @@
 // 간단한 오프라인 캐시 서비스워커
 // 앱을 수정한 뒤에는 아래 CACHE 버전을 올리면 갱신됩니다.
-var CACHE = 'hymn-app-v1';
+var CACHE = 'hymn-app-v2';
 var SHELL = [
   './',
   './index.html',
@@ -10,6 +10,9 @@ var SHELL = [
   './lyrics.js',
   './manifest.webmanifest',
   './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-180.png',
 ];
 
 self.addEventListener('install', function (e) {
