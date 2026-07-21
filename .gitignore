@@ -1,0 +1,4 @@
+# 테스트/임시 파일
+scratch_*.png
+*.log
+.DS_Store

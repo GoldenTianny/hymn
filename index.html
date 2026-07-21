@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b2f3a" />
+  <title>찬송가</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <button id="btnList" class="icon-btn" aria-label="목록 열기" title="목록">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+
+    <div class="topbar-center">
+      <h1 id="appTitle" class="app-title">찬송가</h1>
+      <div class="search">
+        <input id="numInput" type="number" inputmode="numeric" min="1"
+               placeholder="번호" aria-label="찬송가 번호 검색" />
+        <button id="btnGo" class="go-btn">이동</button>
+      </div>
+    </div>
+
+    <div class="zoom-group" role="group" aria-label="확대 축소">
+      <button id="btnZoomOut" class="icon-btn" aria-label="축소" title="축소">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button id="btnZoomReset" class="icon-btn zoom-label" aria-label="확대 초기화" title="맞춤">100%</button>
+      <button id="btnZoomIn" class="icon-btn" aria-label="확대" title="확대">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 이미지 뷰어 -->
+  <main id="viewer" class="viewer" tabindex="0" aria-label="찬송가 이미지 뷰어">
+    <button id="btnPrev" class="nav-arrow prev" aria-label="이전 장" title="이전">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+
+    <div id="stage" class="stage">
+      <div id="pan" class="pan">
+        <img id="hymnImg" class="hymn-img" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <button id="btnNext" class="nav-arrow next" aria-label="다음 장" title="다음">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </main>
+
+  <!-- 하단 정보 -->
+  <footer class="statusbar">
+    <span id="pageInfo" class="page-info">1 / 645</span>
+  </footer>
+
+  <!-- 목록/썸네일 오버레이 -->
+  <div id="listOverlay" class="overlay" hidden>
+    <div class="overlay-head">
+      <h2>찬송가 목록</h2>
+      <input id="listSearch" type="text" inputmode="numeric"
+             placeholder="번호 또는 제목 검색" aria-label="목록 검색" />
+      <button id="btnCloseList" class="icon-btn" aria-label="목록 닫기" title="닫기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div id="thumbGrid" class="thumb-grid" role="listbox" aria-label="찬송가 썸네일 목록"></div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

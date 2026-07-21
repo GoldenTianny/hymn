@@ -1,0 +1,19 @@
+{
+  "name": "찬송가",
+  "short_name": "찬송가",
+  "description": "찬송가 이미지를 페이지별로 보는 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c1f27",
+  "theme_color": "#2b2f3a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
