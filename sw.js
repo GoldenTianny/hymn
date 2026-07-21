@@ -7,6 +7,7 @@ var SHELL = [
   './styles.css',
   './app.js',
   './config.js',
+  './lyrics.js',
   './manifest.webmanifest',
   './icon.svg',
 ];

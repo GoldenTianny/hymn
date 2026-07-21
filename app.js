@@ -96,11 +96,71 @@
     });
   }
 
+  // 가사 데이터가 있으면 가사 페이지(SVG)를, 없으면 악보 샘플을 반환
+  function hasLyrics(n) {
+    return !!(window.HYMN_LYRICS && window.HYMN_LYRICS[n]);
+  }
+
+  function fallbackPage(n) {
+    return hasLyrics(n) ? lyricsPage(n) : placeholder(n);
+  }
+
+  function lyricsPage(n) {
+    var d = window.HYMN_LYRICS[n];
+    if (!d) return placeholder(n);
+    var W = 600, padX = 54, y = 0, parts = [];
+    function t(str, o) {
+      o = o || {};
+      var size = o.size || 22,
+        w = o.weight || 400,
+        fill = o.fill || '#333a47',
+        anc = o.anchor || 'middle',
+        x = o.x != null ? o.x : W / 2,
+        it = o.italic ? ' font-style="italic"' : '';
+      parts.push('<text x="' + x + '" y="' + y + '" font-size="' + size +
+        '" font-weight="' + w + '" fill="' + fill + '" text-anchor="' + anc + '"' + it +
+        ' font-family="Georgia,&apos;Times New Roman&apos;,serif">' + escapeXml(str) + '</text>');
+    }
+    y = 72; t(n + '장', { size: 28, weight: 700, fill: '#6a7180' });
+    y += 50; t(d.title, { size: 34, weight: 800, fill: '#2b2f3a' });
+    if (d.author) {
+      y += 30;
+      t(d.author + (d.year ? ' · ' + d.year : ''), { size: 15, fill: '#9aa1af' });
+    }
+    y += 14;
+    parts.push('<line x1="' + (W / 2 - 40) + '" y1="' + y + '" x2="' + (W / 2 + 40) +
+      '" y2="' + y + '" stroke="#d7dae2" stroke-width="2"/>');
+    (d.stanzas || []).forEach(function (st, i) {
+      y += 46;
+      t(String(i + 1) + '.', { x: padX, anchor: 'start', size: 20, weight: 700, fill: '#c2c8d2' });
+      st.forEach(function (ln, j) {
+        if (j > 0) y += 32;
+        t(ln, { size: 22, fill: '#333a47' });
+      });
+      if (d.refrain && i === 0) {
+        y += 40; t('후렴', { size: 15, weight: 700, fill: '#6aa0ff' });
+        d.refrain.forEach(function (ln) {
+          y += 32; t(ln, { size: 22, italic: true, fill: '#4a5262' });
+        });
+      }
+    });
+    y += 52; t('퍼블릭 도메인 원문 가사 · 데모', { size: 14, fill: '#aab0bd' });
+    var H = y + 44;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H +
+      '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<rect width="' + W + '" height="' + H + '" fill="#ffffff"/>' +
+      '<rect x="14" y="14" width="' + (W - 28) + '" height="' + (H - 28) +
+      '" fill="none" stroke="#e5e8ee" stroke-width="2" rx="10"/>' +
+      parts.join('') + '</svg>';
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
   // img 요소에 실제 이미지를 시도하고, 실패하면 플레이스홀더로 대체
   function loadInto(imageEl, n, onFail) {
     imageEl.onerror = function () {
       imageEl.onerror = null;
-      if (USE_PLACEHOLDER) imageEl.src = placeholder(n);
+      if (USE_PLACEHOLDER || hasLyrics(n)) imageEl.src = fallbackPage(n);
       if (onFail) onFail();
     };
     imageEl.src = imagePath(n);
